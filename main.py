@@ -1,5 +1,5 @@
 import flet as ft
-from core.database import init_db
+from db.connection import init_db
 from gui.auth_view import build_auth_view
 from gui.app_window import build_app_window
 
