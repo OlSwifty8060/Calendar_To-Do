@@ -1,5 +1,5 @@
 import flet as ft
-from core.database import login_user, register_user
+from db.users import login_user, register_user
 
 
 # если в поле ничего нет, то возвращаем пустую строку
