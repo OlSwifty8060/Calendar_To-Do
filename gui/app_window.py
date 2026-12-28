@@ -1,6 +1,6 @@
 from datetime import date, datetime
 import flet as ft
-from core.calendar_export import export_tasks_to_ics
+from gui.task_modal import open_task_modal
 from db.tasks import (
     create_task,
     delete_done_tasks,
