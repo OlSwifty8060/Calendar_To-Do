@@ -1,24 +1,23 @@
 from datetime import date, datetime
 import flet as ft
 from core.calendar_export import export_tasks_to_ics
-from core.database import (
+from db.tasks import (
     create_task,
     delete_done_tasks,
     get_stats,
     get_tasks,
     toggle_task,
 )
-from core.services import (
+from export.ics_export import export_tasks_to_ics
+from services.calendar_logic import (
     MONTH_NAMES_RU,
     WEEKDAYS_RU,
     build_month_grid,
     group_tasks,
     shift_month,
     tasks_by_date,
-    validate_task_input,
 )
-from gui.task_modal import open_task_modal
-
+from services.validation import validate_task_input
 
 # если в поле ничего нет возвращаем пустую строку
 def get_text(field):
