@@ -1,16 +1,8 @@
 import flet as ft
-from core.calendar_export import build_google_calendar_url
-from core.database import (
-    add_subtask,
-    create_task,
-    delete_subtask,
-    delete_task,
-    get_subtasks,
-    toggle_subtask,
-    update_task,
-)
-from core.services import validate_task_input
-
+from db.subtasks import add_subtask, delete_subtask, get_subtasks, toggle_subtask
+from db.tasks import create_task, delete_task, update_task
+from export.google_export import build_google_calendar_url
+from services.validation import validate_task_input
 
 # если в поле ничего нет возвращаем пустую строку
 def get_text(field):
