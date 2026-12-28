@@ -64,7 +64,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
     status_options.append(ft.dropdown.Option("done", "Выполненные"))
     status_filter = ft.Dropdown(label="Статус", value="all", width=160, dense=True, options=status_options)
 
-    # поля быстрого добавления
+    # поле быстрого добавления
     quick_title = ft.TextField(
         hint_text="Быстрая задача",
         dense=True,
@@ -96,7 +96,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
         help_text="Выберите дату",
         on_change=on_date_change,
     )
-    #открытие мнии-календарика
+    #открытие мнии календарика
     def open_quick_date_picker(e):
         page.open(date_picker)
 
@@ -138,7 +138,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
         await toggle_task(user_id, task_id, bool(e.control.value))
         await refresh()
 
-    # открытие окна редактирования при нажатии на событие
+    # открытие окошка редактирования при нажатии на событие
     async def on_open(e):
         task = e.control.data
         await open_task_modal(page, user_id, task, "", refresh)
@@ -198,7 +198,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
             controls=[checkbox, text_box],
         )
 
-        # срочные задачи выделяем красным
+        #  выделение срочных задач красным
         if is_urgent:
             return ft.Container(
                 bgcolor=ft.Colors.RED_800,
@@ -261,12 +261,12 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
             content=ft.Column(spacing=2, controls=[header, tasks_column]),
         )
 
-    # рисуем календарь: 6 недель по 7 дней
+    # рисует календарь 6 недель по 7 дней
     def draw_calendar(tasks):
         by_day = tasks_by_date(tasks)
         days = build_month_grid(state["year"], state["month"])
         today_iso = date.today().isoformat()
-        calendar_col.controls.clear()
+        calendar_col.controls.clear()        #очищение старой сетки календаря
 
         # названия дней недели
         names = []
@@ -275,6 +275,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
             names.append(ft.Container(expand=True, alignment=ft.alignment.center, content=text))
         calendar_col.controls.append(ft.Row(names))
 
+        # строки с числами
         for week in range(6):
             cells = []
             for day_number in range(7):
@@ -298,7 +299,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
             for task in section_tasks:
                 sidebar_col.controls.append(make_task_row(task, compact=False))
 
-    # обновляем все на экране
+    # сихронизация с БД
     async def refresh(e=None):
         search = get_text(search_field)
 
@@ -356,7 +357,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
 
         await refresh()
 
-    # переключение месяцев (delta это -1 или 1)
+    # переключение месяцев
     async def change_month(delta: int):
         year, month = shift_month(state["year"], state["month"], delta)
         state["year"] = year
@@ -387,7 +388,7 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
     priority_filter.on_change = refresh
     status_filter.on_change = refresh
 
-    # верхняя строка: название и кнопки
+    #название и кнопки в верхней части окна
     app_name = ft.Row([
         ft.Icon(ft.Icons.CALENDAR_MONTH, color=ft.Colors.BLUE_400),
         ft.Text("CalendarTodo", size=20, weight=ft.FontWeight.BOLD),
@@ -405,14 +406,14 @@ async def build_app_window(page: ft.Page, user: dict, on_logout):
 
     first_line = ft.Row(alignment=ft.MainAxisAlignment.SPACE_BETWEEN, controls=[app_name, top_buttons])
 
-    # вторая строка: фильтры и статистика
+    # вторая строка : фильтры и статистика
     filters = ft.Row([search_field, priority_filter, status_filter], spacing=8)
     stats_box = ft.Container(alignment=ft.alignment.center_right, content=stats_text)
     second_line = ft.Row(alignment=ft.MainAxisAlignment.SPACE_BETWEEN, controls=[filters, stats_box])
 
     top_bar = ft.Column(spacing=8, controls=[first_line, second_line])
 
-    # левая часть: календарь
+    # левая часть календарь
     month_row = ft.Row(
         alignment=ft.MainAxisAlignment.CENTER,
         controls=[
